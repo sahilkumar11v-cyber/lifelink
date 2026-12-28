@@ -1332,3 +1332,16 @@ html[lang="hi"] h3 {
     color: #B5D9D6;
 }
 
+
+#realAmbulanceFinder {
+    width: 100%;
+    box-sizing: border-box;
+    scroll-margin-top: 100px;
+}
+
+#realAmbulanceFinder .real-network-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+    gap: 16px;
+}
+
