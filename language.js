@@ -2,6 +2,18 @@
 'use strict';
 
 const dictionary = {
+"REAL BLOOD NETWORK":"वास्तविक रक्तदाता नेटवर्क",
+"Find Real Blood Donors":"वास्तविक रक्तदाता खोजें",
+"Find Real Donors →":"वास्तविक रक्तदाता खोजें →",
+"Check Blood Availability →":"रक्त उपलब्धता जांचें →",
+"Nearby Blood Banks":"नजदीकी ब्लड बैंक",
+"Locate Blood Banks →":"ब्लड बैंक खोजें →",
+"Sample Donor Directory":"नमूना रक्तदाता निर्देशिका",
+"Connect with existing blood donor networks and official blood banks in your area.":"अपने क्षेत्र के रक्तदाता नेटवर्क और आधिकारिक ब्लड बैंक से जुड़ें।",
+"Search voluntary blood donors by blood group, state, district and city.":"रक्त समूह, राज्य, जिला और शहर के अनुसार स्वैच्छिक रक्तदाता खोजें।",
+"Access the official blood bank directory and check reported blood availability.":"आधिकारिक ब्लड बैंक निर्देशिका और दर्ज रक्त उपलब्धता देखें।",
+"Explore mapped blood banks around your location.":"अपने आसपास के मानचित्र में दर्ज ब्लड बैंक खोजें।",
+
 "Home":"होम",
 "About":"परिचय",
 "About Us":"हमारे बारे में",
