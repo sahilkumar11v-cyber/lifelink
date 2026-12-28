@@ -1284,3 +1284,57 @@ console.info('LifeLink interactive demo initialized.');
 
 })();
 
+
+function openAmbulanceMap(location) {
+    const query = encodeURIComponent(
+        "ambulance services near " + location
+    );
+    window.location.href =
+        "https://www.google.com/maps/search/?api=1&query=" + query;
+}
+
+function searchRealAmbulance() {
+    const location = document
+        .getElementById("realAmbulanceLocation")
+        .value.trim();
+
+    if (!location) {
+        alert("Enter your village, city or PIN code.");
+        return;
+    }
+
+    openAmbulanceMap(location + ", India");
+}
+
+function findRealAmbulance() {
+    const status = document.getElementById(
+        "ambulanceGpsStatus"
+    );
+
+    if (!navigator.geolocation) {
+        status.textContent =
+            "GPS unavailable. Enter location manually.";
+        return;
+    }
+
+    status.textContent = "Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            status.textContent = "Opening nearby services...";
+            openAmbulanceMap(lat + "," + lon);
+        },
+        function() {
+            status.textContent =
+                "Location unavailable. Search manually or call 108.";
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+    );
+}
+

@@ -210,6 +210,46 @@
         <article class="feature-card" id="ambulance">
             <span class="feature-icon">🚑</span>
             <h3>Smart Ambulance Finder</h3>
+<div id="realAmbulanceFinder" class="real-donor-network">
+    <span class="eyebrow">REAL AMBULANCE SERVICES</span>
+    <h3>🚑 Smart Ambulance Finder</h3>
+    <p>Find real ambulance service providers near your location.</p>
+
+    <div class="real-network-grid">
+        <div class="network-card">
+            <h3>Emergency Assistance</h3>
+            <a class="primary-btn" href="tel:108">Call 108</a>
+            <a class="primary-btn" href="tel:112">Call 112</a>
+        </div>
+
+        <div class="network-card">
+            <h3>GPS Search</h3>
+            <button type="button" class="primary-btn"
+                onclick="findRealAmbulance()">
+                Use My Location
+            </button>
+            <p id="ambulanceGpsStatus" role="status"></p>
+        </div>
+
+        <div class="network-card">
+            <h3>Search by Location</h3>
+            <input id="realAmbulanceLocation"
+                type="text"
+                aria-label="Location"
+                placeholder="Village, City or PIN"
+                style="padding:12px;border-radius:12px;width:100%;box-sizing:border-box">
+            <button type="button" class="primary-btn"
+                onclick="searchRealAmbulance()">
+                Find Ambulance Services
+            </button>
+        </div>
+    </div>
+
+    <small>Map listings do not confirm live vehicle
+    availability. Contact providers directly.
+    In an emergency, call 108 or 112 immediately.</small>
+</div>
+
             <p>Explore simulated ambulance response estimates.</p>
             <button data-open="ambulanceModal">Find Ambulance →</button>
         </article>
