@@ -1345,3 +1345,26 @@ html[lang="hi"] h3 {
     gap: 16px;
 }
 
+
+/* WHITE BACKGROUND THEME */
+html, body {
+    background: #FFFFFF !important;
+}
+
+main {
+    background: #FFFFFF !important;
+}
+
+main > section {
+    background: transparent !important;
+    color: #062E35;
+}
+
+main > section > h2 {
+    color: #062E35 !important;
+}
+
+main > section > p {
+    color: #104B52 !important;
+}
+
