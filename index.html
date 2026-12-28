@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#062E35">
+<meta name="description" content="LifeLink - Emergency blood donor and healthcare directory prototype.">
+<title>LifeLink | Every Drop Counts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1798472406">
+<script src="script.js?v=1798472406" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="language.js" defer></script>
+</head>
+
+<body>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header class="header">
+    <button id="menuToggle" class="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation">☰</button>
+
+    <a href="#home" class="brand">
+        <span class="brand-icon">♥</span>
+        <span>Life<span>Link</span></span>
+    </a>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#blood-groups">Find Blood</a>
+        <details>
+            <summary>Emergency Services</summary>
+            <a href="#emergency">Emergency Contacts</a>
+            <a href="#hospitals">Nearby Hospitals</a>
+            <a href="#ambulance">Ambulance Finder</a>
+            <a href="#availability">Hospital Availability</a>
+        </details>
+        <a href="#awareness">Awareness</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="tel:112" class="sos-button">SOS 112</a>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">CONNECTING LIVES • SAVING HOPE</span>
+        <h1>Every Drop Counts.<br>
+            <span>Every Second Matters.</span>
+        </h1>
+        <p>Connecting blood donors, hospitals and emergency
+        services through one accessible platform.</p>
+        <div class="hero-actions">
+            <a href="#blood-groups" class="primary-btn">
+                Find Blood
+            </a>
+            <button class="secondary-btn" data-open="donorModal">
+                Become a Donor
+            </button>
+        </div>
+        <p class="demo-notice">
+            Competition prototype — sample directory data.
+            Not a live medical dispatch service.
+        </p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+            <circle cx="150" cy="150" r="135"
+                fill="none" stroke="#104B52" stroke-width="2"/>
+            <circle cx="150" cy="150" r="110"
+                fill="none" stroke="#B5D9D6"
+                stroke-opacity=".2"/>
+            <path d="M150 35 C120 85 75 130 75 180
+                A75 75 0 0 0 225 180
+                C225 130 180 85 150 35Z"
+                fill="#FF6B00"/>
+            <path d="M50 170 H105 L125 140 L150 205
+                L175 125 L195 170 H250"
+                fill="none" stroke="#F1FAF8"
+                stroke-width="7" stroke-linejoin="round"
+                stroke-linecap="round"/>
+        </svg>
+    </div>
+</section>
+
+<section id="emergency" class="emergency-strip">
+    <div>
+        <span class="eyebrow">EMERGENCY ASSISTANCE</span>
+        <h2>Help is one call away.</h2>
+    </div>
+    <a href="tel:112" class="emergency-call">
+        Emergency Services <strong>112</strong>
+    </a>
+    <a href="tel:108" class="emergency-call">
+        Ambulance (HP) <strong>108</strong>
+    </a>
+</section>
+
+<section id="blood-groups" class="section">
+    <span class="eyebrow">FIND YOUR MATCH</span>
+    <h2>Search by Blood Group</h2>
+    <p>Select the required blood group to explore sample donor profiles.</p>
+
+    <div class="blood-grid">
+        <button data-blood="A+">🩸 A+</button>
+        <button data-blood="A-">🩸 A−</button>
+        <button data-blood="B+">🩸 B+</button>
+        <button data-blood="B-">🩸 B−</button>
+        <button data-blood="AB+">🩸 AB+</button>
+        <button data-blood="AB-">🩸 AB−</button>
+        <button data-blood="O+">🩸 O+</button>
+        <button data-blood="O-">🩸 O−</button>
+    </div>
+
+    <div id="donorResults" aria-live="polite"></div>
+</section>
+
+<section id="features" class="section">
+    <span class="eyebrow">ONE PLATFORM • MULTIPLE SOLUTIONS</span>
+    <h2>Emergency Healthcare Hub</h2>
+
+    <div class="bento-grid">
+
+        <article class="feature-card large">
+            <span class="feature-icon">🩸</span>
+            <span class="tag">DONOR NETWORK</span>
+            <h3>Blood Donor Directory</h3>
+            <p>Search sample donors by blood group and location.</p>
+            <a href="#blood-groups" class="card-link">Find Donors →</a>
+        </article>
+
+        <article class="feature-card" id="hospitals">
+            <span class="feature-icon">🏥</span>
+            <h3>Nearby Hospitals</h3>
+            <p>Explore hospitals and blood banks near your location.</p>
+            <button data-open="hospitalModal">Explore Hospitals →</button>
+        </article>
+
+        <article class="feature-card" id="ambulance">
+            <span class="feature-icon">🚑</span>
+            <h3>Smart Ambulance Finder</h3>
+            <p>Explore simulated ambulance response estimates.</p>
+            <button data-open="ambulanceModal">Find Ambulance →</button>
+        </article>
+
+        <article class="feature-card" id="availability">
+            <span class="feature-icon">🛏</span>
+            <h3>Hospital Availability</h3>
+            <p>Demo stretcher status and alternative hospital options.</p>
+            <button data-open="availabilityModal">Check Status →</button>
+        </article>
+
+        <article class="feature-card">
+            <span class="feature-icon">📞</span>
+            <h3>Emergency Contacts</h3>
+            <p>Quick access to emergency helpline numbers.</p>
+            <a href="#emergency" class="card-link">Emergency Help →</a>
+        </article>
+
+        <article class="feature-card large">
+            <span class="feature-icon">🤝</span>
+            <h3>Request Blood & Register</h3>
+            <p>Join the donor network or create a sample blood request.</p>
+            <button data-open="requestModal">Request Blood</button>
+            <button data-open="donorModal">Register Donor</button>
+        </article>
+
+        <article class="feature-card" id="awareness">
+            <span class="feature-icon">📚</span>
+            <h3>Blood Awareness Centre</h3>
+            <p>Understand blood groups, donation and medical eligibility.</p>
+            <button data-open="awarenessModal">Learn More →</button>
+        </article>
+
+        <article class="feature-card" id="community">
+            <span class="feature-icon">🌍</span>
+            <h3>Community & Donation Camps</h3>
+            <p>Discover sample camps and join our Chain of Life initiative.</p>
+            <button data-open="campModal">Explore Community →</button>
+        </article>
+
+    </div>
+</section>
+
+<section id="chain-of-life" class="section chain-section">
+    <span class="eyebrow">OUR SOCIAL IMPACT INITIATIVE</span>
+    <h2>Chain of Life</h2>
+    <p>Receive Hope. Give Hope. Keep the Chain Alive.</p>
+
+    <div class="chain-flow">
+        <div><span>❤️</span><h3>Donate</h3></div>
+        <span class="chain-arrow">→</span>
+        <div><span>🤝</span><h3>Receive</h3></div>
+        <span class="chain-arrow">→</span>
+        <div><span>🛡️</span><h3>Recover</h3></div>
+        <span class="chain-arrow">→</span>
+        <div><span>🔄</span><h3>Give Back</h3></div>
+    </div>
+
+    <p>Blood recipients can help others through voluntary donation
+    when medically eligible, or by encouraging eligible donors.</p>
+
+    <button class="primary-btn" data-open="pledgeModal">
+        Take the LifeSaver Pledge
+    </button>
+</section>
+
+
+<section class="section impact-section" id="impactSlider">
+    <span class="eyebrow">SMALL ACTIONS • BIG IMPACT</span>
+    <h2>Be Someone's Hope.</h2>
+
+    <div class="impact-track" id="impactTrack" tabindex="0"
+         aria-label="Blood donation awareness banners">
+
+        <article class="impact-slide">
+            <span class="impact-symbol">♥</span>
+            <span class="eyebrow">01 / DONATE</span>
+            <h3>Your blood can make a difference.</h3>
+            <p>Support patients in need through medically approved blood donation.</p>
+            <button class="primary-btn" data-open="donorModal">
+                Become a Donor
+            </button>
+        </article>
+
+        <article class="impact-slide">
+            <span class="impact-symbol">✚</span>
+            <span class="eyebrow">02 / CONNECT</span>
+            <h3>Every second matters.</h3>
+            <p>Access emergency contacts and nearby hospital directions.</p>
+            <a class="primary-btn" href="#emergency">Emergency Help</a>
+        </article>
+
+        <article class="impact-slide">
+            <span class="impact-symbol">∞</span>
+            <span class="eyebrow">03 / GIVE BACK</span>
+            <h3>Keep the Chain of Life alive.</h3>
+            <p>Receive hope and help others through voluntary, eligible donation.</p>
+            <button class="primary-btn" data-open="pledgeModal">
+                Take the Pledge
+            </button>
+        </article>
+
+    </div>
+
+    <div class="slider-controls">
+        <button id="slidePrev" aria-label="Previous banner">←</button>
+        <span id="slideCount" aria-live="polite">01 / 03</span>
+        <button id="slideNext" aria-label="Next banner">→</button>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <span class="eyebrow">OUR PURPOSE</span>
+    <h2>About LifeLink</h2>
+    <p>LifeLink is a single-page emergency healthcare directory
+    prototype designed to reduce the difficulty of finding
+    blood donors, hospitals and emergency contacts.</p>
+    <p>Developed by Team GC Dhaliara for DISHA Expo 2026,
+    demonstrating how technology can support community welfare.</p>
+</section>
+
+<section id="contact" class="section">
+    <span class="eyebrow">CONNECT WITH US</span>
+    <h2>Contact & Feedback</h2>
+
+    <form id="contactForm" class="app-form">
+        <label>Your Name
+            <input name="name" required maxlength="80">
+        </label>
+        <label>Email Address
+            <input type="email" name="email" required>
+        </label>
+        <label>Your Message
+            <textarea name="message" required maxlength="500"></textarea>
+        </label>
+        <button class="primary-btn" type="submit">Submit Feedback</button>
+        <small>Demo form only. Messages are not sent to a server.</small>
+    </form>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>♥ LifeLink</h2>
+            <p>Every Drop Counts. Every Second Matters.</p>
+            <p>Technology for humanity.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#blood-groups">Find Blood</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div>
+            <h3>Official Resources</h3>
+            <a href="https://112.gov.in/">Emergency Response</a>
+            <a href="https://eraktkosh.mohfw.gov.in/">e-RaktKosh</a>
+            <a href="https://www.mohfw.gov.in/">Ministry of Health</a>
+        </div>
+        <div>
+            <h3>Information</h3>
+            <button data-open="privacyModal">Privacy & Safety</button>
+            <a href="#chain-of-life">Chain of Life</a>
+            <p>Team GC Dhaliara</p>
+            <p>DISHA Expo 2026</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 LifeLink | Educational Competition Prototype</p>
+        <a href="#home">Back to Top ↑</a>
+    </div>
+</footer>
+
+
+<dialog id="hospitalModal">
+
+    <button class="close-modal"
+        aria-label="Close">×</button>
+
+    <span class="eyebrow">REAL LOCATION SEARCH</span>
+
+    <h2>Nearby Hospitals</h2>
+
+    <p>Discover actual mapped hospitals near your
+    current location.</p>
+
+    <div class="hospital-search-controls">
+
+        <label for="hospitalRadius">Search Radius</label>
+
+        <select id="hospitalRadius">
+            <option value="5000">Within 5 km</option>
+            <option value="10000">Within 10 km</option>
+            <option value="25000" selected>Within 25 km</option>
+            <option value="50000">Within 50 km</option>
+        </select>
+
+        <button id="locateHospitals" class="primary-btn">
+            Find Hospitals Near Me
+        </button>
+
+    </div>
+
+    
+    <div class="location-divider">
+        <span>OR SEARCH MANUALLY</span>
+    </div>
+
+    <form id="manualHospitalForm"
+          class="hospital-search-controls">
+
+        <label for="manualLocation">
+            Village, City or PIN Code
+        </label>
+
+        <input id="manualLocation"
+               type="search"
+               placeholder="e.g. Dehra, Kangra, 177101"
+               maxlength="100"
+               required>
+
+        <button id="manualHospitalSearch"
+                class="primary-btn"
+                type="submit">
+            Search Nearby Hospitals
+        </button>
+
+        <div id="locationMatches"></div>
+
+    </form>
+
+    <p id="locationStatus" aria-live="polite"></p>
+
+
+    <div id="hospitalResults"></div>
+
+    <a href="https://www.google.com/maps/search/hospitals+near+me/">
+        Search on Google Maps →
+    </a>
+
+    <p class="hospital-disclaimer">
+        Location is shared with the map-data service
+        when you request a search. LifeLink does not
+        save your GPS coordinates.
+        Map records may be incomplete or outdated.
+        Emergency services and availability must
+        be confirmed directly.
+    </p>
+
+    <small>
+        Data:
+        <a href="https://www.openstreetmap.org/copyright">
+            © OpenStreetMap contributors
+        </a>
+    </small>
+
+</dialog>
+
+
+<dialog id="ambulanceModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Smart Ambulance Finder</h2>
+    <p>Simulated response estimates — not live ambulance tracking.</p>
+    <div id="ambulanceResults"></div>
+    <a href="tel:108" class="primary-btn">Call 108</a>
+</dialog>
+
+<dialog id="availabilityModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Hospital Availability</h2>
+    <p>Illustrative stretcher availability. Confirm directly with hospitals.</p>
+    <div id="availabilityResults"></div>
+</dialog>
+
+<dialog id="donorModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Become a LifeSaver</h2>
+    <form id="donorForm" class="app-form">
+        <label>Sample Donor Name
+            <input name="name" required maxlength="60">
+        </label>
+        <label>Blood Group
+            <select name="group" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select>
+        </label>
+        <label>Sample Location
+            <input name="location" required maxlength="60">
+        </label>
+        <label>
+            <input type="checkbox" required>
+            I understand this is a demo registration.
+        </label>
+        <button class="primary-btn">Register Sample Donor</button>
+    </form>
+</dialog>
+
+<dialog id="requestModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Request Blood</h2>
+    <form id="requestForm" class="app-form">
+        <label>Sample Request Name
+            <input name="name" required maxlength="60">
+        </label>
+        <label>Required Blood Group
+            <select name="group" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select>
+        </label>
+        <label>Sample Hospital
+            <input name="hospital" required maxlength="80">
+        </label>
+        <button class="primary-btn">Create Demo Request</button>
+        <small>For actual emergencies, contact a hospital or emergency service.</small>
+    </form>
+</dialog>
+
+<dialog id="awarenessModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Blood Awareness Centre</h2>
+    <div id="awarenessContent"></div>
+    <p>Blood compatibility and donation eligibility must be
+    determined by qualified medical professionals.</p>
+</dialog>
+
+<dialog id="campModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Community & Donation Camps</h2>
+    <div id="campResults"></div>
+    <h3>Community Blood Requests</h3>
+    <div id="communityRequests"></div>
+    <button data-open="pledgeModal">Join Chain of Life</button>
+</dialog>
+
+<dialog id="pledgeModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>LifeSaver Pledge</h2>
+    <p>I voluntarily pledge to support blood donation
+    when medically eligible, or help connect eligible donors.</p>
+    <button id="takePledge" class="primary-btn">I Take the Pledge</button>
+    <p id="pledgeStatus" aria-live="polite"></p>
+</dialog>
+
+<dialog id="privacyModal">
+    <button class="close-modal" aria-label="Close">×</button>
+    <h2>Privacy & Safety</h2>
+    <p>This is an educational prototype. Do not enter real
+    patient records, phone numbers or confidential medical information.</p>
+    <p>Demo records remain in your browser. No actual donor,
+    hospital or ambulance dispatch service is connected.</p>
+    <button id="clearDemoData">Clear Local Demo Data</button>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<a href="tel:112" class="floating-sos"
+   aria-label="Call emergency services 112">
+    <span>☎</span> SOS
+</a>
+</body>
+
+</html>
