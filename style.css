@@ -1368,3 +1368,38 @@ main > section > p {
     color: #104B52 !important;
 }
 
+
+/* FORCE WHITE BACKGROUND V2 */
+
+html, body, main,
+.hero, .hero-section,
+section:not(.emergency-strip) {
+    background: #FFFFFF !important;
+    background-image: none !important;
+}
+
+body::before, body::after,
+.hero::before, .hero::after {
+    background: none !important;
+}
+
+body {
+    color: #062E35 !important;
+}
+
+.hero h1, .hero h2,
+.hero-section h1,
+.hero p, .hero-section p,
+.section-title, .section-heading {
+    color: #062E35 !important;
+}
+
+.hero h1 span {
+    color: #FF6B00 !important;
+}
+
+.hero .eyebrow,
+.hero-section .eyebrow {
+    color: #B45309 !important;
+}
+
